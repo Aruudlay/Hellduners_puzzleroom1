@@ -1,0 +1,143 @@
+[gd_scene load_steps=13 format=3 uid="uid://m34jwl8t0808"]
+
+[ext_resource type="Script" uid="uid://btvvdbu7pk1g7" path="res://PuzzleSystems/TacticsSystem/unit.gd" id="1_qb7as"]
+[ext_resource type="Resource" uid="uid://cxn7exyob67qx" path="res://PuzzleSystems/TacticsSystem/Grid.tres" id="2_887bw"]
+
+[sub_resource type="Gradient" id="Gradient_ry503"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qb7as"]
+gradient = SubResource("Gradient_ry503")
+width = 149
+height = 119
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_887bw"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jnh7j"]
+material = SubResource("StandardMaterial3D_887bw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0318"]
+albedo_color = Color(1, 0.333333, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_40twd"]
+material = SubResource("StandardMaterial3D_r0318")
+
+[sub_resource type="Animation" id="Animation_x1nur"]
+resource_name = "Idle_tactics"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 3.82467, 0), Vector3(0, 4.24628, 0), Vector3(0, 3.82467, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:mesh:material:albedo_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_q5y01"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:mesh:material:albedo_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.333333, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ju57s"]
+resource_name = "Selected_tactics"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 3.82467, 0), Vector3(0, 4.24628, 0), Vector3(0, 3.82467, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:mesh:material:albedo_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0666667),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m8xqb"]
+_data = {
+&"Idle_tactics": SubResource("Animation_x1nur"),
+&"RESET": SubResource("Animation_q5y01"),
+&"Selected_tactics": SubResource("Animation_ju57s")
+}
+
+[node name="Unit" type="Path3D" groups=["Unit"]]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+script = ExtResource("1_qb7as")
+grid = ExtResource("2_887bw")
+move_range = 0
+
+[node name="PathFollow3D" type="PathFollow3D" parent="."]
+rotation_mode = 0
+loop = false
+
+[node name="Shadow" type="Sprite3D" parent="PathFollow3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+modulate = Color(1, 1, 1, 0.231373)
+texture = SubResource("GradientTexture2D_qb7as")
+
+[node name="CharacterDebug" type="MeshInstance3D" parent="PathFollow3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.990685, 0)
+mesh = SubResource("CapsuleMesh_jnh7j")
+
+[node name="CharacterIndicator" type="MeshInstance3D" parent="PathFollow3D"]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_40twd")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PathFollow3D/CharacterIndicator"]
+libraries = {
+&"": SubResource("AnimationLibrary_m8xqb")
+}

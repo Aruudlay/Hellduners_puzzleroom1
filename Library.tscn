@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://e3cvyl5wxdoa"]
+
+[ext_resource type="PackedScene" uid="uid://snmsrk85xwms" path="res://Environment/interiors/FloorTile.glb" id="1_0ucv6"]
+
+[node name="Library" type="Node3D"]
+
+[node name="FloorTile" parent="." instance=ExtResource("1_0ucv6")]

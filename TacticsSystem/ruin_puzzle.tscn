@@ -1,0 +1,397 @@
+[gd_scene load_steps=34 format=3 uid="uid://ufojimym8c3p"]
+
+[ext_resource type="Script" uid="uid://cfxbraj0pxkxo" path="res://PuzzleSystems/TacticsSystem/ruin_puzzle.gd" id="1_q7wc2"]
+[ext_resource type="PackedScene" uid="uid://db03g0cq45k6u" path="res://PuzzleSystems/TacticsSystem/door.tscn" id="2_1abnb"]
+[ext_resource type="Script" uid="uid://ca3iktqweolfn" path="res://PuzzleSystems/TacticsSystem/una_follow.gd" id="3_ra0dk"]
+[ext_resource type="PackedScene" uid="uid://du2hm4eac6scr" path="res://player/party_members/Una.blend" id="4_kx85l"]
+[ext_resource type="Script" uid="uid://bfd8vk65udxgd" path="res://PuzzleSystems/TacticsSystem/duncan_follow.gd" id="5_2lrny"]
+[ext_resource type="PackedScene" uid="uid://dfw6dsswfxwlr" path="res://player/party_members/Duncan.blend" id="5_3j1e5"]
+[ext_resource type="PackedScene" uid="uid://b6uhdvxthj4po" path="res://player/party_members/Drew.blend" id="5_cbmde"]
+[ext_resource type="Script" uid="uid://do8cbq2x785ph" path="res://PuzzleSystems/TacticsSystem/drew_follow.gd" id="7_2lrny"]
+[ext_resource type="PackedScene" uid="uid://cf5006nwnom0p" path="res://player/party_members/Linnaeus.blend" id="7_rsf2d"]
+[ext_resource type="Script" uid="uid://w8rfnm71rht7" path="res://PuzzleSystems/TacticsSystem/linnaeus_follow.gd" id="9_vaprr"]
+[ext_resource type="PackedScene" uid="uid://basa43o4q8cg7" path="res://PuzzleSystems/TacticsSystem/monster_pause_area.tscn" id="10_3j1e5"]
+[ext_resource type="PackedScene" uid="uid://d1mjqfd8t4o76" path="res://PuzzleSystems/TacticsSystem/monsterfollow.tscn" id="13_vaprr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_se0ab"]
+size = Vector3(9.705, 0.165, 8.045)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dtfph"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_heuso"]
+albedo_color = Color(0.827451, 0.737255, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dtfph"]
+material = SubResource("StandardMaterial3D_heuso")
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_eyqyd"]
+vertices = PackedVector3Array(-3.2025, 0.4, -2.96389, -3.2025, 0.4, -0.713887, 3.2975, 0.4, -0.713887, 3.2975, 0.4, -2.96389)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vaprr"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eyqyd"]
+material = SubResource("StandardMaterial3D_vaprr")
+size = Vector3(1, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eyqyd"]
+size = Vector3(7.405, 0.2, 1.65)
+
+[sub_resource type="Curve3D" id="Curve3D_3j1e5"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1.455, 0, 0, 0, 0, 0, 0, 0, 0, -2.856),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rsf2d"]
+radius = 0.731058
+height = 3.09793
+
+[sub_resource type="Curve3D" id="Curve3D_ra0dk"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1.455, 0, 0, 0, 0, 0, 0, 0, 0, -2.856),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2lrny"]
+radius = 0.731058
+height = 3.52802
+
+[sub_resource type="Curve3D" id="Curve3D_vaprr"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1.455, 0, 0, 0, 0, 0, 0, 0, 0, -2.856),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eyqyd"]
+radius = 0.731058
+height = 3.33659
+
+[sub_resource type="Curve3D" id="Curve3D_sr0je"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1.455, 0, 0, 0, 0, 0, 0, 0, 0, -2.856),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q7wc2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yjb0v"]
+radius = 0.731058
+height = 3.31753
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rbf5l"]
+size = Vector3(1.31372, 1, 0.189453)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eyqyd"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sr0je"]
+material = SubResource("StandardMaterial3D_eyqyd")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vaprr"]
+size = Vector3(8.235, 1, 0.37)
+
+[node name="RuinPuzzle" type="Node3D"]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+script = ExtResource("1_q7wc2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.244309, 0.969697, -3.42182e-07, 0.852082, -0.214676, 0.477358, 0.462893, -0.116623, -0.878709, 0, 7.10041, -4.4545)
+light_color = Color(0.991606, 1, 0.496144, 1)
+light_energy = 50.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.0970296, -0.010983, 0.0215554, 0, 0.0891007, 0.0453991, -0.0241922, 0.0440505, -0.086454, 2.389, 3.355, -6.318)
+
+[node name="Camera3D2" type="Camera3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, -0.00348995, 0.0999391, 0, -0.0999391, -0.00348995, 0.339, 6.17, -1.468)
+current = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_se0ab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_dtfph")
+
+[node name="Wall" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6, 0, 0, 0, 3.245, 0, 0, 0, 0.34, -0.012236, 1.65, 0)
+mesh = SubResource("BoxMesh_dtfph")
+
+[node name="Wall4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6, 0, 0, 0, 3.245, 0, 0, 0, 0.34, -1.94601, 1.65, 0)
+mesh = SubResource("BoxMesh_dtfph")
+
+[node name="Wall5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6, 0, 0, 0, 3.245, 0, 0, 0, 0.34, -3.87383, 1.65, 0)
+mesh = SubResource("BoxMesh_dtfph")
+
+[node name="Wall2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6, 0, 0, 0, 3.245, 0, 0, 0, 0.34, 1.89167, 1.65, 0)
+mesh = SubResource("BoxMesh_dtfph")
+
+[node name="Wall3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6, 0, 0, 0, 3.245, 0, 0, 0, 0.34, 3.83571, 1.65, 0)
+mesh = SubResource("BoxMesh_dtfph")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)
+navigation_mesh = SubResource("NavigationMesh_eyqyd")
+
+[node name="MonsterNavArea" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.81389)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/MonsterNavArea"]
+transform = Transform3D(7.405, 0, 0, 0, 0.2, 0, 0, 0, 1.65, 0, 0, 0)
+mesh = SubResource("BoxMesh_eyqyd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MonsterNavArea"]
+shape = SubResource("BoxShape3D_eyqyd")
+
+[node name="CompanionUna" parent="." groups=["Monster"] instance=ExtResource("13_vaprr")]
+transform = Transform3D(-0.444572, 0, 0.895742, 0, 1, 0, -0.895742, 0, -0.444572, -0.0381657, 0.064332, -3.25061)
+collision_layer = 2
+
+[node name="Door1Location" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.91363, 1.13496, 0)
+
+[node name="Door1" parent="Door1Location" instance=ExtResource("2_1abnb")]
+unique_name_in_owner = true
+
+[node name="Door2Location" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.986594, 1.13496, 0)
+
+[node name="Door2" parent="Door2Location" instance=ExtResource("2_1abnb")]
+unique_name_in_owner = true
+
+[node name="Door3Location" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.940438, 1.13496, 0)
+
+[node name="Door3" parent="Door3Location" instance=ExtResource("2_1abnb")]
+unique_name_in_owner = true
+
+[node name="Door4Location" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85417, 1.13496, 0)
+
+[node name="Door4" parent="Door4Location" instance=ExtResource("2_1abnb")]
+unique_name_in_owner = true
+
+[node name="UnaPath" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.90428, 0.0823978, 0.799204)
+curve = SubResource("Curve3D_3j1e5")
+
+[node name="UnaFollow" type="PathFollow3D" parent="UnaPath"]
+rotation_mode = 0
+loop = false
+script = ExtResource("3_ra0dk")
+
+[node name="Una" type="CharacterBody3D" parent="UnaPath/UnaFollow" groups=["partymember", "una"]]
+
+[node name="Una2" parent="UnaPath/UnaFollow/Una" instance=ExtResource("4_kx85l")]
+transform = Transform3D(-0.2, 0, -1.74846e-08, 0, 0.2, 0, 1.74846e-08, 0, -0.2, 0, 0, 0)
+
+[node name="body_003" parent="UnaPath/UnaFollow/Una/Una2" index="2"]
+visible = false
+
+[node name="facescreen" parent="UnaPath/UnaFollow/Una/Una2" index="3"]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UnaPath/UnaFollow/Una"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0.665224, 0)
+shape = SubResource("CapsuleShape3D_rsf2d")
+
+[node name="DuncanPath" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.00514, 0.0679414, 0.799204)
+curve = SubResource("Curve3D_ra0dk")
+
+[node name="DuncanFollow" type="PathFollow3D" parent="DuncanPath"]
+rotation_mode = 0
+loop = false
+script = ExtResource("5_2lrny")
+
+[node name="Duncan" type="CharacterBody3D" parent="DuncanPath/DuncanFollow" groups=["duncan", "partymember"]]
+
+[node name="Duncan" parent="DuncanPath/DuncanFollow/Duncan" instance=ExtResource("5_3j1e5")]
+transform = Transform3D(-0.2, 0, -1.74846e-08, 0, 0.2, 0, 1.74846e-08, 0, -0.2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DuncanPath/DuncanFollow/Duncan"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0.779147, 0)
+shape = SubResource("CapsuleShape3D_2lrny")
+
+[node name="DrewPath" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.00911, 0.0679417, 0.799204)
+curve = SubResource("Curve3D_vaprr")
+
+[node name="DrewFollow" type="PathFollow3D" parent="DrewPath"]
+rotation_mode = 0
+loop = false
+script = ExtResource("7_2lrny")
+
+[node name="Drew" type="CharacterBody3D" parent="DrewPath/DrewFollow" groups=["drew", "partymember"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DrewPath/DrewFollow/Drew"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0.721578, 0)
+shape = SubResource("CapsuleShape3D_eyqyd")
+
+[node name="DrewAnimated2" parent="DrewPath/DrewFollow/Drew" instance=ExtResource("5_cbmde")]
+transform = Transform3D(-0.2, 0, -1.74846e-08, 0, 0.2, 0, 1.74846e-08, 0, -0.2, 0, 0, 0)
+
+[node name="LinnaeusPath" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.89198, 0.0823979, 0.799204)
+curve = SubResource("Curve3D_sr0je")
+
+[node name="LinnaeusFollow" type="PathFollow3D" parent="LinnaeusPath"]
+rotation_mode = 0
+loop = false
+script = ExtResource("9_vaprr")
+
+[node name="Linnaeus" type="CharacterBody3D" parent="LinnaeusPath/LinnaeusFollow" groups=["linnaeus", "partymember"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LinnaeusPath/LinnaeusFollow/Linnaeus"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0.38, 0)
+shape = SubResource("BoxShape3D_q7wc2")
+
+[node name="Linnaeus" parent="LinnaeusPath/LinnaeusFollow/Linnaeus" instance=ExtResource("7_rsf2d")]
+transform = Transform3D(-0.2, 0, -1.74846e-08, 0, 0.2, 0, 1.74846e-08, 0, -0.2, 0, 0, 0)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="LinnaeusPath/LinnaeusFollow/Linnaeus"]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0.700865, 0)
+shape = SubResource("CapsuleShape3D_yjb0v")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="Door1Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Open Door 1"
+
+[node name="Door2Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Open Door 2"
+
+[node name="Door3Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Open Door 3"
+
+[node name="Door4Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Open Door 4"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="MoveMonsterButton" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Move Monster"
+
+[node name="DrewFirstPosition" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.929502, 0.55774, -1.78204)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DrewFirstPosition"]
+shape = SubResource("BoxShape3D_rbf5l")
+
+[node name="UnaFirstPosition" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.91271, 0.55774, -1.78204)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UnaFirstPosition"]
+shape = SubResource("BoxShape3D_rbf5l")
+
+[node name="DuncanFirstPosition" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.966815, 0.55774, -1.78204)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DuncanFirstPosition"]
+shape = SubResource("BoxShape3D_rbf5l")
+
+[node name="LinnaeusFirstPosition" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.88779, 0.55774, -1.78204)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LinnaeusFirstPosition"]
+shape = SubResource("BoxShape3D_rbf5l")
+
+[node name="MonsterPauseArea" parent="." instance=ExtResource("10_3j1e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.86938, 1.01173, -0.979239)
+visible = false
+
+[node name="MonsterPauseArea2" parent="." instance=ExtResource("10_3j1e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.961578, 1.01173, -0.979239)
+visible = false
+
+[node name="MonsterPauseArea3" parent="." instance=ExtResource("10_3j1e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.965895, 1.01173, -0.979239)
+visible = false
+
+[node name="MonsterPauseArea4" parent="." instance=ExtResource("10_3j1e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9327, 1.01173, -0.979239)
+visible = false
+
+[node name="NoMonstersThroughHere" type="Area3D" parent="."]
+collision_mask = 2
+
+[node name="Debug" type="MeshInstance3D" parent="NoMonstersThroughHere"]
+transform = Transform3D(8.235, 0, 0, 0, 1, 0, 0, 0, 0.37, 0, 0, 0)
+mesh = SubResource("BoxMesh_sr0je")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NoMonstersThroughHere"]
+shape = SubResource("BoxShape3D_vaprr")
+
+[connection signal="body_entered" from="Door1Location/Door1" to="." method="_on_door_1_body_entered"]
+[connection signal="animation_finished" from="Door1Location/Door1/Mesh/AnimationPlayer" to="." method="_on_door_1_animation_player_animation_finished"]
+[connection signal="body_entered" from="Door2Location/Door2" to="." method="_on_door_2_body_entered"]
+[connection signal="animation_finished" from="Door2Location/Door2/Mesh/AnimationPlayer" to="." method="_on_door_2_animation_player_animation_finished"]
+[connection signal="body_entered" from="Door3Location/Door3" to="." method="_on_door_3_body_entered"]
+[connection signal="animation_finished" from="Door3Location/Door3/Mesh/AnimationPlayer" to="." method="_on_door_3_animation_player_animation_finished"]
+[connection signal="body_entered" from="Door4Location/Door4" to="." method="_on_door_4_body_entered"]
+[connection signal="animation_finished" from="Door4Location/Door4/Mesh/AnimationPlayer" to="." method="_on_door_4_animation_player_animation_finished"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/Door1Button" to="." method="_on_door_1_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/Door2Button" to="." method="_on_door_2_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/Door3Button" to="." method="_on_door_3_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/Door4Button" to="." method="_on_door_4_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer2/MoveMonsterButton" to="CompanionUna" method="_on_move_monster_button_pressed"]
+[connection signal="body_entered" from="DrewFirstPosition" to="." method="_on_drew_first_position_body_entered"]
+[connection signal="body_entered" from="UnaFirstPosition" to="." method="_on_una_first_position_body_entered"]
+[connection signal="body_entered" from="DuncanFirstPosition" to="." method="_on_duncan_first_position_body_entered"]
+[connection signal="body_entered" from="LinnaeusFirstPosition" to="." method="_on_linnaeus_first_position_body_entered"]
+
+[editable path="Door1Location/Door1"]
+[editable path="Door2Location/Door2"]
+[editable path="Door3Location/Door3"]
+[editable path="Door4Location/Door4"]
+[editable path="UnaPath/UnaFollow/Una/Una2"]
+[editable path="DrewPath/DrewFollow/Drew/DrewAnimated2"]
+[editable path="MonsterPauseArea"]
+[editable path="MonsterPauseArea2"]
+[editable path="MonsterPauseArea3"]
+[editable path="MonsterPauseArea4"]

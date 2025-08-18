@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dofno5ahafsnf"]
+
+[ext_resource type="PackedScene" uid="uid://c380gycqb6ois" path="res://Environment/interiors/PuzzleDungeon_Level1.blend" id="1_unm74"]
+
+[node name="PuzzleDungeon_Level1" instance=ExtResource("1_unm74")]
+
+[node name="Doors" parent="Hwalld" index="0"]
+visible = false

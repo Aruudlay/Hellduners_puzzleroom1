@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://basa43o4q8cg7"]
+
+[ext_resource type="Script" uid="uid://de53i3hyum5vt" path="res://PuzzleSystems/TacticsSystem/monster_pause_area.gd" id="1_ud06e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o3jo2"]
+size = Vector3(0.00519563, 1, 0.703247)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ojcac"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2mj78"]
+material = SubResource("StandardMaterial3D_ojcac")
+
+[node name="MonsterPauseArea" type="Area3D"]
+script = ExtResource("1_ud06e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.00519563, 0, 0)
+shape = SubResource("BoxShape3D_o3jo2")
+
+[node name="Debug" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.365, 0, 0, 0, 0.365, 0, 0, 0, 0.365, 0, 0, 0)
+mesh = SubResource("SphereMesh_2mj78")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
